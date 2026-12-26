@@ -62,13 +62,22 @@ ShaydZ AVMo is a cutting-edge virtual mobile infrastructure platform that enable
    - `MONGO_URI` / `DB_CONNECTION_STRING`: Your MongoDB connection string
    - `SUPABASE_URL` and `SUPABASE_ANON_KEY`: From your Supabase project
 
-3. **iOS App**: Copy and configure Supabase credentials:
-   ```bash
-   cp .env.supabase.example .env.supabase
-   # Edit .env.supabase with your actual Supabase credentials
-   ```
+3. **Backend templates**: Replace backend placeholders locally. Keep signing secrets and elevated keys server-side.
+4. **iOS Supabase configuration**: First check `git ls-files -- .env.supabase`.
+   If listed, the maintainer should run `git rm --cached -- .env.supabase`
+   from the repository root and commit the index removal with these safeguards.
+   This keeps the local file, not copies in other checkouts. Protect existing local
+   settings before pulling the removal. Never post a deletion diff with values.
+   Ignore rules do not protect files already tracked.
+   If no local file exists, copy `.env.supabase.client.example` to `.env.supabase`.
+   Set only the project URL and public client key locally. Never ship a service-role
+   or secret key in the app. Verify row-level access policies independently.
+   Confirm the local path is ignored with `git check-ignore --no-index .env.supabase`.
+   Removing a value does not revoke it or erase history. The owner should privately
+   classify prior values and promptly revoke/rotate exposed privileged credentials
+   through the provider, update affected services and review access logs.
+   Keep all tracked examples placeholder-only; CI checks filenames, not values.
 
-**⚠️ WARNING**: Never commit `.env` files or `.env.supabase` to git. These files contain secrets!
 
 ### 🔐 Generating a Secure JWT Secret
 ```bash
